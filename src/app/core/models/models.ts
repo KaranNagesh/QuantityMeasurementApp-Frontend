@@ -24,7 +24,7 @@ export const UNITS: Record<MeasurementType, string[]> = {
 };
 
 export const MEASUREMENT_TYPES: { key: MeasurementType; label: string; icon: string }[] = [
-  { key: 'LengthUnit',      label: 'Length',      icon: 'https://cdn-icons-png.flaticon.com/512/1875/1875639.png' },
+  { key: 'LengthUnit',      label: 'Length',      icon: 'https://cdn-icons-png.flaticon.com/128/4220/4220187.png' },
   { key: 'WeightUnit',      label: 'Weight',      icon: 'https://cdn-icons-png.flaticon.com/512/2454/2454295.png' },
   { key: 'TemperatureUnit', label: 'Temperature', icon: 'https://cdn-icons-png.flaticon.com/512/1684/1684375.png' },
   { key: 'VolumeUnit',      label: 'Volume',      icon: 'https://cdn-icons-png.flaticon.com/512/3081/3081559.png' }

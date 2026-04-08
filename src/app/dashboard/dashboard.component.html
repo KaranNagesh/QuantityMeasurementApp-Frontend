@@ -3,7 +3,10 @@
 
     <!-- HEADER -->
     <div class="dash-header">
-      <h2>Welcome To Quantity Measurement</h2>
+      <div>
+        <h2>Welcome To Quantity Measurement</h2>
+        <p class="header-subtitle">Pick a measurement type and action to compare, convert, or compute with instant feedback.</p>
+      </div>
       <div class="header-right">
         <div class="user-avatar">{{ userInitial }}</div>
         <button class="logout-btn" (click)="logout()">Logout</button>
@@ -11,6 +14,10 @@
     </div>
 
     <div class="dash-body">
+      <div class="dash-status">
+        <span class="status-badge">Active type: {{ selectedType | titlecase }}</span>
+        <span class="status-badge">Mode: {{ selectedAction | titlecase }}</span>
+      </div>
 
       <!-- CHOOSE TYPE -->
       <p class="section-label">CHOOSE TYPE</p>
@@ -34,8 +41,7 @@
       </div>
 
       <!-- ========== COMPARE / CONVERT PANEL ========== -->
-      <div *ngIf="selectedAction !== 'arithmetic'" [formGroup]="compareForm">
-
+      <div *ngIf="selectedAction !== 'arithmetic'" [formGroup]="compareForm" class="panel-card">
         <div class="two-col">
           <!-- FROM -->
           <div class="col-block">
@@ -46,9 +52,7 @@
                 <option *ngFor="let u of currentUnits" [value]="u">{{ u | titlecase }}</option>
               </select>
             </div>
-            <span class="field-error" *ngIf="compareForm.get('value1')?.invalid && compareForm.get('value1')?.touched">
-              Required
-            </span>
+            <span class="field-error" *ngIf="compareForm.get('value1')?.invalid && compareForm.get('value1')?.touched">Required</span>
           </div>
 
           <!-- TO -->
@@ -60,34 +64,24 @@
                 <option *ngFor="let u of currentUnits" [value]="u">{{ u | titlecase }}</option>
               </select>
             </div>
-            <span class="field-error" *ngIf="compareForm.get('value2')?.invalid && compareForm.get('value2')?.touched">
-              Required
-            </span>
+            <span class="field-error" *ngIf="compareForm.get('value2')?.invalid && compareForm.get('value2')?.touched">Required</span>
           </div>
         </div>
 
-        <button class="calc-btn" (click)="onCalculate()" [disabled]="compareLoading">
-          {{ compareLoading ? 'Calculating...' : 'Calculate' }}
-        </button>
+        <button class="calc-btn" (click)="onCalculate()" [disabled]="compareLoading">{{ compareLoading ? 'Calculating...' : 'Calculate' }}</button>
 
-        <!-- Compare Result -->
         <div class="result-box" *ngIf="compareResult">
           <p class="result-label">RESULT</p>
-          <p class="result-value" [class.result-error]="compareResult.error">
-            {{ formatResult(compareResult) }}
-          </p>
+          <p class="result-value" [class.result-error]="compareResult.error">{{ formatResult(compareResult) }}</p>
         </div>
         <div class="result-box error-box" *ngIf="compareError">
           <p class="result-label">ERROR</p>
           <p class="result-value result-error">{{ compareError }}</p>
         </div>
-
       </div>
 
       <!-- ========== ARITHMETIC PANEL ========== -->
-      <div *ngIf="selectedAction === 'arithmetic'" [formGroup]="arithForm">
-
-        <!-- Sub-operation tabs -->
+      <div *ngIf="selectedAction === 'arithmetic'" [formGroup]="arithForm" class="panel-card">
         <div class="arith-sub-tabs">
           <button class="arith-sub" [class.active]="selectedArithOp === 'add'"      (click)="selectArithOp('add')">Add</button>
           <button class="arith-sub" [class.active]="selectedArithOp === 'subtract'" (click)="selectArithOp('subtract')">Subtract</button>
@@ -95,7 +89,6 @@
         </div>
 
         <div class="arith-row">
-          <!-- VALUE 1 -->
           <div class="col-block">
             <p class="col-label">VALUE 1</p>
             <input type="number" formControlName="value1" class="big-input" placeholder="0">
@@ -106,10 +99,8 @@
             </div>
           </div>
 
-          <!-- OPERATOR SYMBOL -->
           <div class="arith-op">{{ arithSymbol }}</div>
 
-          <!-- VALUE 2 -->
           <div class="col-block">
             <p class="col-label">VALUE 2</p>
             <input type="number" formControlName="value2" class="big-input" placeholder="0">
@@ -121,20 +112,14 @@
           </div>
         </div>
 
-        <button class="calc-btn" (click)="onArithCalculate()" [disabled]="arithLoading">
-          {{ arithLoading ? 'Calculating...' : 'Calculate' }}
-        </button>
+        <button class="calc-btn" (click)="onArithCalculate()" [disabled]="arithLoading">{{ arithLoading ? 'Calculating...' : 'Calculate' }}</button>
 
-        <!-- Arith Result -->
         <div class="result-box" *ngIf="arithResult">
           <div class="result-row">
             <div>
               <p class="result-label">RESULT</p>
-              <p class="result-value" [class.result-error]="arithResult.error">
-                {{ formatResult(arithResult) }}
-              </p>
+              <p class="result-value" [class.result-error]="arithResult.error">{{ formatResult(arithResult) }}</p>
             </div>
-            <!-- Target unit selector -->
             <div class="select-wrap target-select" *ngIf="selectedArithOp !== 'divide'">
               <select formControlName="unitTarget">
                 <option *ngFor="let u of currentUnits" [value]="u">{{ u | titlecase }}</option>
@@ -146,7 +131,6 @@
           <p class="result-label">ERROR</p>
           <p class="result-value result-error">{{ arithError }}</p>
         </div>
-
       </div>
 
       <!-- ========== HISTORY ========== -->
